@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Formularz rejestracji</title>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    body { font-family: Arial; }
+    .blad { color: red; font-size: 12px; }
+    input { display: block; margin-bottom: 5px; }
+    button:disabled { background: #ccc; }
+</style>
+</head>
+<body>
+
+<h2>Rejestracja</h2>
+
+<form id="formularzRejestracji">
+    <label>Imię:</label>
+    <input type="text" id="imie">
+    <div class="blad" id="bladImie"></div>
+
+    <label>Email:</label>
+    <input type="text" id="email">
+    <div class="blad" id="bladEmail"></div>
+
+    <label>Hasło:</label>
+    <input type="password" id="haslo">
+    <div class="blad" id="bladHaslo"></div>
+
+    <label>Potwierdzenie hasła:</label>
+    <input type="password" id="powtorzHaslo">
+    <div class="blad" id="bladPowtorzHaslo"></div>
+
+    <button type="submit" id="przyciskRejestruj" disabled>Zarejestruj</button>
+</form>
+
+<script>
+$(document).ready(function() {
+
+    function sprawdzImie() {
+        let imie = $("#imie").val();
+        if (imie === "") {
+            $("#bladImie").text("Imię jest wymagane");
+            return false;
+        }
+        $("#bladImie").text("");
+        return true;
+    }
+
+    function sprawdzEmail() {
+        let email = $("#email").val();
+        let wzorzec = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (email === "") {
+            $("#bladEmail").text("Email jest wymagany");
+            return false;
+        } else if (!wzorzec.test(email)) {
+            $("#bladEmail").text("Nieprawidłowy format email");
+            return false;
+        }
+        $("#bladEmail").text("");
+        return true;
+    }
+
+    function sprawdzHaslo() {
+        let haslo = $("#haslo").val();
+
+        if (haslo === "") {
+            $("#bladHaslo").text("Hasło jest wymagane");
+            return false;
+        } else if (haslo.length < 6) {
+            $("#bladHaslo").text("Hasło musi mieć min. 6 znaków");
+            return false;
+        }
+        $("#bladHaslo").text("");
+        return true;
+    }
+
+    function sprawdzPowtorzHaslo() {
+        let haslo = $("#haslo").val();
+        let powtorz = $("#powtorzHaslo").val();
+
+        if (powtorz === "") {
+            $("#bladPowtorzHaslo").text("Potwierdź hasło");
+            return false;
+        } else if (haslo !== powtorz) {
+            $("#bladPowtorzHaslo").text("Hasła nie są zgodne");
+            return false;
+        }
+        $("#bladPowtorzHaslo").text("");
+        return true;
+    }
+
+    function sprawdzFormularz() {
+        if (
+            sprawdzImie() &&
+            sprawdzEmail() &&
+            sprawdzHaslo() &&
+            sprawdzPowtorzHaslo()
+        ) {
+            $("#przyciskRejestruj").prop("disabled", false);
+        } else {
+            $("#przyciskRejestruj").prop("disabled", true);
+        }
+    }
+
+    $("input").on("keyup", function() {
+        sprawdzFormularz();
+    });
+
+    $("#formularzRejestracji").on("submit", function(e) {
+        e.preventDefault();
+        alert("Formularz został poprawnie wysłany!");
+    });
+
+});
+</script>
+
+</body>
+</html>
